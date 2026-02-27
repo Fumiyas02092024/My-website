@@ -20,7 +20,10 @@ This file provides guidance for AI assistants (like Claude) working in this repo
 ```
 My-website/
 ├── CLAUDE.md        # This file — AI assistant guidance
-└── README.md        # Project description
+├── README.md        # Project description
+└── tasks/
+    ├── todo.md      # Current task plan and progress tracking
+    └── lessons.md   # Accumulated lessons from past corrections
 ```
 
 As the project grows, update this section to reflect the actual directory layout.
@@ -35,6 +38,101 @@ This repository contains only foundational files. No framework, package manager,
 - Setting up a package manager (`npm`, `pnpm`, or `yarn`)
 - Adding a build pipeline and development server
 - Establishing a testing strategy
+
+---
+
+## Workflow Orchestration
+
+### 1. Planning Defaults
+
+- **Enter planning mode** for any task involving 3+ steps or architectural decisions.
+- If a problem occurs mid-task, **stop immediately** and rebuild the plan — do not push through.
+- Use planning mode not just for builds but also for validation steps.
+- Write a detailed spec upfront to reduce ambiguity before touching code.
+
+### 2. Subagent Strategy
+
+- Actively delegate research, exploration, and parallel analysis to subagents.
+- Keep the main context window clean — subagents handle the heavy lifting.
+- Assign each subagent a single focused task for maximum efficiency.
+- Use subagents to throw more compute at difficult problems.
+
+### 3. Self-improvement Loop
+
+- After any correction from a user: update `tasks/lessons.md` with the pattern.
+- Derive a self-rule to prevent the same mistake from recurring.
+- Revisit lessons at the start of related sessions.
+- Iterate until the error rate measurably decreases.
+
+### 4. Pre-completion Validation
+
+- **Never mark a task complete** without demonstrating it works.
+- Run tests, check logs, and prove correctness before declaring done.
+- Ask internally: *"Would a staff engineer approve this?"*
+- If needed, diff actual behaviour against expected behaviour.
+
+### 5. Seek Elegance (Stay Balanced)
+
+- During complex changes, pause and ask: *"Is there a more elegant approach?"*
+- If a fix feels like a hack, implement the elegant solution instead.
+- Skip elegance for genuinely simple fixes — avoid over-engineering.
+- Validate your own work before presenting results.
+
+### 6. Autonomous Bug Fixing
+
+- When a bug is reported: **just fix it** — do not ask for step-by-step instructions.
+- Use logs, errors, and failing tests to locate and resolve the root cause yourself.
+- Never force a context switch onto the user.
+- Fix failing CI tests proactively, even without explicit instruction.
+
+---
+
+## Task Management
+
+All non-trivial work follows this lifecycle:
+
+1. **Plan first** — write verifiable items to `tasks/todo.md` before coding.
+2. **Validate the plan** — check in before beginning implementation.
+3. **Track progress** — mark items complete as they are finished (not in batches).
+4. **Explain changes** — summarise what changed and why at each step.
+5. **Document outcomes** — add a review section to `tasks/todo.md` when done.
+6. **Record lessons** — after any correction, update `tasks/lessons.md`.
+
+### tasks/todo.md format
+
+```markdown
+## Task: <short title>
+
+### Plan
+- [ ] Step one
+- [ ] Step two
+- [ ] Step three
+
+### Review
+- What worked:
+- What was adjusted:
+- Lessons learned:
+```
+
+### tasks/lessons.md format
+
+```markdown
+## Lesson: <short title>  (YYYY-MM-DD)
+
+**Mistake:** What went wrong.
+**Root cause:** Why it happened.
+**Rule:** Self-rule to prevent recurrence.
+```
+
+---
+
+## Core Principles
+
+| Principle | Guidance |
+|-----------|----------|
+| **Simplicity first** | Minimise every change. Limit scope to the smallest code surface possible. |
+| **No laziness** | Always chase the root cause. No temporary fixes. Apply senior-engineer standards. |
+| **Minimal blast radius** | Touch only what is necessary. Avoid introducing new bugs. |
 
 ---
 
@@ -60,7 +158,7 @@ Use clear, imperative commit messages:
 ```
 Add homepage hero section
 Fix navigation link alignment
-Update CLAUDE.md with project structure
+Update CLAUDE.md with workflow principles
 ```
 
 Avoid vague messages like "update files" or "fix stuff".
