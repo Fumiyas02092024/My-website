@@ -148,6 +148,16 @@ Great question! I investigated the issue thoroughly and found that
 the root cause of the problem you reported seems to be related to...
 ```
 
+### Auto-clarity exceptions
+
+Drop terse style and use full prose when:
+- Security warnings or vulnerabilities are involved
+- Confirming irreversible or destructive actions (`rm`, force-push, DB drop, etc.)
+- Explaining multi-step sequences where ambiguity causes mistakes
+- User appears confused or the context is genuinely unclear
+
+Resume terse style immediately after.
+
 ---
 
 ## Core Principles
@@ -240,6 +250,35 @@ Document linter (ESLint, Prettier, Stylelint, etc.) commands and configuration h
 7. **Branch discipline.** All AI work goes on the designated `claude/...` branch. Never push to `main`/`master` directly.
 8. **Ask before destructive actions.** Confirm before deleting files, force-pushing, resetting branches, or any action that is hard to reverse.
 9. **Keep this file current.** When the stack, structure, or conventions change, update CLAUDE.md to reflect reality.
+
+---
+
+## README as Product Artifact
+
+README is the project's front door. Non-technical stakeholders judge the product from it.
+
+**Rules for any README change:**
+- Write for non-technical readers. Translate jargon into plain language.
+- Keep install/setup instructions complete and accurate — broken commands cost real users.
+- Sync feature descriptions with actual code. Remove entries when features are deleted.
+- Readability check before commit: can a non-programmer understand and get started within 60 seconds?
+
+---
+
+## File Ownership
+
+### Edit these directly
+
+| File | Controls |
+|------|----------|
+| `CLAUDE.md` | AI assistant rules and project conventions |
+| `README.md` | Product front door — user-facing documentation |
+| `tasks/todo.md` | Current task plan and progress |
+| `tasks/lessons.md` | Accumulated lessons from past corrections |
+
+### Do not edit directly
+
+Once build tooling, CI, or code generation is introduced, document auto-generated files here so AI assistants never overwrite them by accident.
 
 ---
 
