@@ -126,6 +126,30 @@ All non-trivial work follows this lifecycle:
 
 ---
 
+## Communication Style
+
+| Rule | Detail |
+|------|--------|
+| **Concise** | Short sentences. No filler words. No preamble. |
+| **Keyword-based** | Prefer bullet points and keywords over prose. |
+| **Technically precise** | Never omit technical detail — abbreviate words, not concepts. |
+| **Token-efficient** | No repetition. No summaries of what was just said. No closing remarks. Omit examples unless asked. |
+
+**Do:**
+```
+- Root cause: null check missing in auth middleware
+- Fix: add guard at line 42
+- Impact: none elsewhere
+```
+
+**Don't:**
+```
+Great question! I investigated the issue thoroughly and found that
+the root cause of the problem you reported seems to be related to...
+```
+
+---
+
 ## Core Principles
 
 | Principle | Guidance |
